@@ -112,7 +112,8 @@ function [status] = ACID(k)
                            @colorbarManualLocationRightOut , ...
                            @colorbarManualLocationRightIn  , ...
                            @colorbarManualLocationLeftOut  , ...
-                           @colorbarManualLocationLeftIn
+                           @colorbarManualLocationLeftIn , ...
+                           @lineMarkers
                          };
 
 
@@ -277,6 +278,24 @@ function [stat] = markerSizes2()
   xlim([min(n)-1 max(n)+1]);
   ylim([0 d*(nStyles+1)]);
   set(gca,'XTick',n,'XTickLabel',s,'XTickLabelMode','manual');
+end
+% =========================================================================
+function [stat] = lineMarkers()
+  stat.description = 'Vertical and horizontal line markers at two sizes.';
+  stat.issues = 1109;
+
+  h = plot(1, 1);
+  if ~all(ismember({'|','_'}, set(h, 'Marker')))
+      stat.skip = true;
+      return;
+  end
+
+  set(h, 'Marker', '|', 'MarkerSize', 8);
+  hold on;
+  plot(2, 1, 'Marker', '|', 'MarkerSize', 16);
+  plot(1, 2, 'Marker', '_', 'MarkerSize', 8);
+  plot(2, 2, 'Marker', '_', 'MarkerSize', 16, 'MarkerFaceColor', 'auto');
+  axis([0 3 0 3]);
 end
 % =========================================================================
 function [stat] = sine_with_annotation ()

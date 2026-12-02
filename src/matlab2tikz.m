@@ -2190,7 +2190,7 @@ function [tikzMarkerSize, isDefault] = ...
     switch (matlabMarker)
         case 'none'
             tikzMarkerSize = [];
-        case {'+','o','x','*','p','pentagram','h','hexagram'}
+        case {'+','o','x','|','_','*','p','pentagram','h','hexagram'}
             % In MATLAB, the marker size refers to the edge length of a
             % square (for example) (~diameter), whereas in TikZ the
             % distance of an edge to the center is the measure (~radius).
@@ -2254,6 +2254,14 @@ function [tikzMarker, markOptions] = ...
             signalDependency(m2t, 'tikzlibrary', 'plotmarks');
             hasFilledVariant = true;
             switch (matlabMarker)
+
+                case '|'
+                    tikzMarker = '|';
+                    hasFilledVariant = false;
+
+                case '_'
+                    tikzMarker = '-';
+                    hasFilledVariant = false;
 
                 case '*'
                     tikzMarker = 'asterisk';
